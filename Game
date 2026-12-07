@@ -1,0 +1,206 @@
+import random
+
+hp = 100 
+hp_kraken = 100
+block_left = 3
+heal_left = 1
+damage_bonus = 0
+sandworm_hp = 100
+
+print("You are in a galaxy far far away")
+print("Drifting away with your space ship after your home planet got destroyed")
+print("Your onboard computer analyses and 2 new plantes appear in your radar")
+print("ENDOR looks like an ice planet and DUNE like a sand planet")
+
+print("\nTo which planet do you want to travel to?")
+print("(1) ENDOR")
+print("(2) DUNE")
+
+planet_choice = int(input("\nEnter your answer: "))
+
+while planet_choice != 1 and planet_choice != 2:
+    planet_choice = int(input("\nInvalid input enter your answer again!: "))
+
+if planet_choice == 1:
+    print("\nYou have entered ENDOR's atmosphere and starting to land")
+
+    print("\nDo you want to stay on the ship and analyse the planet or go out and explore?")
+    print("(1) Analyse")
+    print("(2) Explore")
+
+    exploration_choice = int(input("\nEnter your answer: "))
+
+    while exploration_choice != 1 and exploration_choice != 2:
+        exploration_choice = int(input("\nInvalid input enter your answer again!: "))
+
+    if exploration_choice == 1: 
+        print("\nANALYSE REPORT READY")
+        print("CREATURES BELOW THE SURFACE THAT ARE PRONE TO SOUND")
+        print("USE NOISE REDUCED BOOTS")
+        print("\nDo you want to equipe the boots or ignore and go out and explore?")
+        print("(1) Put on boots")
+        print("(2) Ignore and explore anyways")
+
+        boots_choice = int(input("Enter your answer: "))
+        
+        while boots_choice != 1 and boots_choice != 2:
+                boots_choice = int(input("Enter your answer: "))
+
+        if boots_choice == 1:
+            print("\nEQUIPPED BOOTS")
+            print("You go out and explore and slowly walk over the ice")
+            print("You find an abandoned ship with a chest")
+            print("In the chest you find a HEALING POTION")
+            heal_left += 1
+            print(f"You have {heal_left} healing potions")
+        else: 
+            print("Ignored putting on boots and explore ENDOR")
+
+    else:
+        print("Lets explore")
+        
+    print("\nYou walk on the surface of ENDOR and hear a sound from beneath")
+    print("The floor cracks and a KRAKEN comes out with big tentacles swinging around")
+
+    while hp > 0 and hp_kraken > 0:
+        print("\nDo you want to attack/block/heal? :")
+        print("(1) Attack")
+        print("(2) block")
+        print("(3) heal")
+
+        attack_choice = int(input("\nEnter your answer: "))
+                                        
+        if attack_choice == 1:
+            print("You launch an attack")
+            attack_damage = random.randint(10, 15)
+            hp_kraken = hp_kraken - attack_damage
+            if hp_kraken < 0:
+                hp_kraken = 0 
+            print(f"\nkraken hp is now    {hp_kraken}")
+
+            if hp_kraken > 0:
+                print("Kraken launches a counter acttack")
+                kraken_attack_damage = random.randint(10, 15)
+                hp = hp - kraken_attack_damage
+                if hp < 0:
+                    hp = 0  
+                print(f"Your hp is now    {hp}")
+        elif attack_choice == 2:
+            if block_left > 0:
+                block_damage = random.randint(1, 3)
+                hp = hp - block_damage 
+                block_left = block_left - 1
+                print(f"Blocked the attack but received {block_damage} block damage ({block_left}/3) ")
+                print(f"Your hp is now    {hp}")
+                print(f"Kraken hp is now  {hp_kraken}")
+            else: 
+                print("Your are out of your blocks")
+        elif attack_choice == 3: 
+            if heal_left > 0:
+                heal_value = random.randint(8, 12)
+                hp += heal_value
+                heal_left -= 1
+                print(f"Use heal potion received {heal_value} hp")
+                print(f"Your hp is now    {hp}")
+                print(f"Kraken hp is now  {hp_kraken}")
+            else: 
+                print("Out of heal potions")
+        else:
+            print("Invalid input try again")
+
+    if hp > hp_kraken:
+        print("You won. ENDOR is yours!")
+    else:
+        print("You lost the kraken is still the boss of ENDOR!")
+
+else: 
+    print("\nYou have entered DUNE's atmosphere and starting to land")
+    
+    print("\nDo you want to stay on the ship and analyse the planet or go out and explore?")
+    print("(1) Analyse")
+    print("(2) Explore")
+    
+    exploration_choice = int(input("\nEnter your answer: "))
+
+    while exploration_choice != 1 and exploration_choice != 2:
+        exploration_choice = int(input("\nInvalid input enter your answer again!: "))
+
+    if exploration_choice == 1: 
+        print("\nANALYSE REPORT READY")
+        print("SANDWORM CREATURES BELOW THE SAND THAT ARE PRONE TO SOUND")
+        print("USE NOISE REDUCED BOOTS")
+        print("\nDo you want to equipe the boots or ignore and go out and explore?")
+        print("(1) Put on boots")
+        print("(2) Ignore and explore anyways")
+
+        boots_choice = int(input("Enter your answer: "))
+        
+        while boots_choice != 1 and boots_choice != 2:
+                boots_choice = int(input("Enter your answer: "))
+
+        if boots_choice == 1:
+            print("\nEQUIPPED BOOTS")
+            print("You go out and explore and slowly walk over the sand")
+            print("You find an acient ruin with a chest")
+            print("In the chest you find a BETTER SWORD")
+            damage_bonus += 3
+            print(f"You have a damage bonus of {damage_bonus}")
+        else: 
+            print("Ignored putting on boots and explore DUNE")
+
+    else:
+        print("Lets explore")
+        
+    print("\nYou walk on the surface of DUNE and hear a sound from the sand")
+    print("The sand slowly fall into a pit in the ground and a SANDWORM burst out!")
+
+    while hp > 0 and sandworm_hp > 0:
+        print("\nDo you want to attack/block/heal? :")
+        print("(1) Attack")
+        print("(2) block")
+        print("(3) heal")
+
+        attack_choice = int(input("\nEnter your answer: "))
+                                        
+        if attack_choice == 1:
+            print("You launch an attack")
+            attack_damage = random.randint(10, 15)
+            sandworm_hp = sandworm_hp - attack_damage - damage_bonus
+            if sandworm_hp < 0:
+                sandworm_hp = 0 
+            print(f"\nSandworm hp is now    {sandworm_hp}")
+
+            if sandworm_hp > 0:
+                print("Sandworm launches a counter acttack")
+                sandworm_attack_damage = random.randint(10, 15)
+                hp = hp - sandworm_attack_damage
+                if hp < 0:
+                    hp = 0  
+                print(f"Your hp is now    {hp}")
+        elif attack_choice == 2:
+            if block_left > 0:
+                block_damage = random.randint(1, 3)
+                hp = hp - block_damage 
+                block_left = block_left - 1
+                print(f"Blocked the attack but received {block_damage} block damage ({block_left}/3) ")
+                print(f"Your hp is now    {hp}")
+                print(f"Sandworm hp is now  {sandworm_hp}")
+            else: 
+                print("Your are out of your blocks")
+        elif attack_choice == 3: 
+            if heal_left > 0:
+                heal_value = random.randint(8, 12)
+                hp += heal_value
+                heal_left -= 1
+                print(f"Use heal potion received {heal_value} hp")
+                print(f"Your hp is now    {hp}")
+                print(f"Sandworm hp is now  {sandworm_hp}")
+            else: 
+                print("Out of heal potions")
+        else:
+            print("Invalid input try again")
+
+    if hp > sandworm_hp:
+        print("You won. DUNE is yours!")
+    else:
+        print("You lost the SANDWORM is still the boss of DUNE!")
